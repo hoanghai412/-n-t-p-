@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ôn Tập App</title>
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --shadow: 0 10px 25px rgba(0,0,0,0.6);
+  --accent: #6c5ce7;
+}
+
+/* LIGHT MODE */
+body.light {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #6c5ce7, #00d2ff);
+  color: white;
+  padding: 26px;
+  text-align: center;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+
+/* BUTTON */
+.theme-btn {
+  margin-top: 12px;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-weight: 600;
+  background: rgba(255,255,255,0.15);
+  color: white;
+
+  backdrop-filter: blur(10px);
+  transition: 0.25s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.25);
+}
+
+/* ICON */
+.icon {
+  font-size: 18px;
+  transition: 0.5s ease;
+}
+
+/* xoay icon */
+body.light .icon {
+  transform: rotate(180deg);
+  filter: drop-shadow(0 0 6px #fbbf24);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* CARD (FIX HOVER MỀM HƠN) */
+.card {
+  position: relative;
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: 0.25s ease;
+  overflow: hidden;
+  border: 1px solid transparent;
+  ;
+}
+
+/* hover nhẹ hơn (không gắt xanh) */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border: 1px solid #6c5ce7;
+  box-shadow:
+    0 0 12px rgba(108,92,231,0.4),
+    0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Mặc định cho Dark Mode (giữ nguyên) */
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #1f2937;
+  color: #9ca3af;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+/* Khi là Light Mode */
+body.light .badge {
+  background: #e5e7eb; /* Nền xám nhạt hơn */
+  color: #374151;      /* Chữ đậm hơn để dễ đọc trên nền trắng */
+}
+
+/* Khi hover (cho cả 2 chế độ) */
+.card:hover .badge {
+  background: #6c5ce7;
+  color: white;
+}
+
+.card:hover .badge {
+  background: #6c5ce7;
+  color: white;
+}
+
+/* LINK */
+a {
+  display: block;
+  margin-top: 8px;
+  text-decoration: none;
+  color: #9ca3af;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.card:hover a {
+  color: #6c5ce7;
+}
+
+.card:hover a:hover {
+  transform: translateX(6px);
+  color: #00d2ff;
+}
+/* Tắt gạch chân cho link bao quanh thẻ */
+.card-link {
+  text-decoration: none;
+  display: block;
+}
+
+/* Định dạng lại card để chứa icon cho cân đối */
+.card {
+  position: relative;
+  border-radius: 16px;
+  padding: 24px; /* Tăng padding để thẻ đầy đặn hơn */
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: 0.3s ease;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Căn giữa icon */
+  justify-content: center;
+  min-height: 130px; /* Chiều cao tối thiểu để thẻ không bị dẹp */
+}
+
+/* Căn chỉnh icon pet */
+.pet {
+  font-size: 40px; /* Icon to hơn một chút */
+  margin-top: 15px;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hiệu ứng nhún nhảy khi hover vào thẻ */
+.card-link:hover .card {
+  transform: translateY(-8px) scale(1.02);
+  border: 1px solid #6c5ce7;
+  box-shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+}
+
+.card-link:hover .pet {
+  transform: translateY(-5px) scale(1.2);
+}
+
+/* Đảm bảo grid hiển thị đẹp */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+/* FOOTER STYLE */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(128, 128, 128, 0.1);
+  color: #9ca3af;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Chuyển màu chữ footer khi ở Light Mode */
+body.light .footer {
+  color: #6b7280;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  header h2 {
+    font-size: 20px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>📚 Ôn Tập App</h2>
+
+  <button class="theme-btn" onclick="toggleTheme()">
+    <span class="icon" id="icon">🌙</span>
+    Đổi giao diện
+  </button>
+</header>
+
+<div class="container">
+<div class="grid">
+
+  <a href="https://azota.vn/de-thi/fwbwsf" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 2</div>
+    <span class="pet">🦊</span>
+  </div>
+</a>
+
+<a href="https://azota.vn/de-thi/ubsqbh" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 3</div>
+    <span class="pet">🐱</span>
+  </div>
+</a>
+<a href="https://azota.vn/de-thi/3rr96p" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 4</div>
+    <span class="pet">🐶</span>
+  </div>
+</a>
+<a href="https://azota.vn/de-thi/rovfbw" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 5</div>
+    <span class="pet">🐻</span>
+  </div>
+</a>
+<a href="https://azota.vn/de-thi/zy0t1e" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 6</div>
+    <span class="pet">🐸</span>
+  </div>
+</a>
+<a href="https://azota.vn/de-thi/6kib0z" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 7</div>
+    <span class="pet">🐧</span>
+  </div>
+</a>
+<a href="https://azota.vn/de-thi/qkrewq" class="card-link" target="_blank">
+  <div class="card">
+    <div class="badge">Chương 8</div>
+    <span class="pet">🦄</span>
+  </div>
+</a>
+<a href="https://azota.vn/de-thi/sxdy9n" class="card-link" target="_blank">
+  
+  <div class="card">
+    <div class="badge">Chương 9</div>
+    <span class="pet">🐼</span>
+  </div>
+</a>
+
+
+
+</div>
+</div>
+<footer class="footer">
+  <p>© 2026 Ôn Tập App - Phát triển bởi Hoàng Trung Hải</p>
+</footer>
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("light");
+
+  const icon = document.getElementById("icon");
+
+  if(document.body.classList.contains("light")){
+    icon.textContent = "☀️";
+    localStorage.setItem("theme","light");
+  } else {
+    icon.textContent = "🌙";
+    localStorage.setItem("theme","dark");
+  }
+}
+/* load theme */
+if(localStorage.getItem("theme") === "light"){
+  document.body.classList.add("light");
+  window.onload = () => {
+    document.getElementById("icon").textContent = "☀️";
+  }
+}
+</script>
+
+</body>
+</html>
